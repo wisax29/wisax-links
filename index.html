@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wisax.fr — Raccourcis</title>
+  <meta name="description" content="Liens courts et redirections personnelles sur wisax.fr.">
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #12151c;
+      --surface-hover: #171b24;
+      --border: #232833;
+      --border-hover: #364152;
+      --text: #e8ecf1;
+      --muted: #8b95a5;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --ok: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(56, 189, 248, 0.08), transparent 70%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      color: var(--text);
+      font-family: var(--sans);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(18, 21, 28, 0.85);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.65);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.45rem;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: stretch;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .link-row:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
+
+    .link-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      padding: 1rem 1.1rem;
+      color: inherit;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .icon-box {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .slug {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .dest {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.15rem;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      width: 50px;
+      background: transparent;
+      border: none;
+      border-left: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .copy-btn.copied {
+      color: var(--ok);
+    }
+
+    .copy-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #171c26;
+      border: 1px solid var(--border-hover);
+      color: var(--text);
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .link-main { padding: 0.9rem; gap: 0.75rem; }
+      .copy-btn { width: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge"><span class="dot" aria-hidden="true"></span><span>wisax.fr · redirections actives</span></div>
+      <h1>wisax<span>.fr</span></h1>
+      <p class="subtitle">Raccourcis courts et propres vers mes profils et projets.</p>
+    </header>
+
+    <section class="links" aria-label="Liste des raccourcis">
+      <!-- GitHub -->
+      <article class="link-row">
+        <a class="link-main" href="/gh/">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="title-line">
+              <span class="name">GitHub</span>
+              <span class="slug">/gh</span>
+            </div>
+            <div class="dest">github.com/wisax29</div>
+          </div>
+        </a>
+        <button class="copy-btn" type="button" data-url="https://wisax.fr/gh" title="Copier https://wisax.fr/gh" aria-label="Copier le lien GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </article>
+
+      <!-- Cryptographie -->
+      <article class="link-row">
+        <a class="link-main" href="/crypto/">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="title-line">
+              <span class="name">Cryptographie</span>
+              <span class="slug">/crypto</span>
+            </div>
+            <div class="dest">www.cryptographie.tech</div>
+          </div>
+        </a>
+        <button class="copy-btn" type="button" data-url="https://wisax.fr/crypto" title="Copier https://wisax.fr/crypto" aria-label="Copier le lien Cryptographie">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </article>
+
+      <!-- Chess.com -->
+      <article class="link-row">
+        <a class="link-main" href="/chess/">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 20h14"></path>
+              <path d="M7 20l1-4h8l1 4"></path>
+              <path d="M8 16c0-2.5 1.5-4.5 1.5-7H7l1-3h8l1 3h-2.5c0 2.5 1.5 4.5 1.5 7"></path>
+              <circle cx="12" cy="4" r="1.5"></circle>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="title-line">
+              <span class="name">Chess.com</span>
+              <span class="slug">/chess</span>
+            </div>
+            <div class="dest">chess.com/member/wisax_2903</div>
+          </div>
+        </a>
+        <button class="copy-btn" type="button" data-url="https://wisax.fr/chess" title="Copier https://wisax.fr/chess" aria-label="Copier le lien Chess.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </article>
+
+      <!--
+        CV : décommente ce bloc après avoir mis le vrai lien dans cv/index.html
+      <article class="link-row">
+        <a class="link-main" href="/cv/">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <path d="M14 2v6h6"></path>
+              <path d="M8 13h8"></path>
+              <path d="M8 17h5"></path>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="title-line">
+              <span class="name">CV</span>
+              <span class="slug">/cv</span>
+            </div>
+            <div class="dest">PDF hébergé</div>
+          </div>
+        </a>
+        <button class="copy-btn" type="button" data-url="https://wisax.fr/cv" title="Copier https://wisax.fr/cv" aria-label="Copier le lien CV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </article>
+      -->
+
+      <!--
+        Discord : décommente ce bloc après avoir mis ton lien d'invitation dans dc/index.html
+      <article class="link-row">
+        <a class="link-main" href="/dc/">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div class="meta">
+            <div class="title-line">
+              <span class="name">Discord</span>
+              <span class="slug">/dc</span>
+            </div>
+            <div class="dest">Serveur Discord</div>
+          </div>
+        </a>
+        <button class="copy-btn" type="button" data-url="https://wisax.fr/dc" title="Copier https://wisax.fr/dc" aria-label="Copier le lien Discord">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+      </article>
+      -->
+    </section>
+
+    <footer>
+      <span>© 2026 wisax</span>
+      <span>GitHub Pages · HTTPS</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const input = document.createElement("textarea");
+      input.value = text;
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+    }
+
+    const copyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>`;
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const url = btn.dataset.url;
+        try {
+          await copyText(url);
+          btn.classList.add("copied");
+          btn.innerHTML = checkIcon;
+          showToast("Copié : " + url);
+          setTimeout(() => {
+            btn.classList.remove("copied");
+            btn.innerHTML = copyIcon;
+          }, 1400);
+        } catch {
+          showToast("Impossible de copier le lien");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
